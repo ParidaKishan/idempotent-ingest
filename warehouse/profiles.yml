@@ -1,0 +1,7 @@
+idempotent_ingest:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/warehouse.duckdb   # relative to where you run dbt (repo root)
+      threads: 1

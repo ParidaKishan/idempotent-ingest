@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_shop_orders
+    description: latest version of each order
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["placed", "shipped", "delivered", "cancelled"]
+      - name: material_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_sap_materials')
+                field: material_id
+
+  - name: stg_sap_materials
+    columns:
+      - name: material_id
+        tests: [unique, not_null]
+      - name: unit_price
+        tests: [not_null]
+
+  - name: fct_orders
+    description: one row per order + material info + revenue
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: order_revenue
+        tests: [not_null]
+
+  - name: rpt_daily_revenue
+    description: orders / cancellations / revenue per day
+    columns:
+      - name: order_date
+        tests: [unique, not_null]

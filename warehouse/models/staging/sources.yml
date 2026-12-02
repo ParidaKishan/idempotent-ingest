@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    description: landing tables written by ingest/load.py
+    tables:
+      - name: raw_shop_orders
+        description: all versions of every order from shop_orders_*.csv, one row per (order_id, updated_at)
+      - name: raw_sap_materials
+        description: current SAP material master from sap_materials_*.csv
+      - name: load_audit
+        description: one row per file loaded, keyed by sha256 of the file

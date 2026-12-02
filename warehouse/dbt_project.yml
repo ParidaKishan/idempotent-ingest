@@ -1,0 +1,14 @@
+name: idempotent_ingest
+version: "1.0.0"
+config-version: 2
+profile: idempotent_ingest
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  idempotent_ingest:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
