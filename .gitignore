@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.duckdb
+data/*.db
+data/inbox/*.csv
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+.user.yml
