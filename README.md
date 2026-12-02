@@ -26,3 +26,7 @@ Sample data: 70 orders over 2 days, 10 of them change on day 2, plus a resent fi
 ## notes
 - tests use sqlite so they run without duckdb installed
 - on Snowflake the upsert would be a `MERGE` instead of `ON CONFLICT`
+
+## paper
+
+wrote up the method and results as a short paper: [docs/paper.pdf](docs/paper.pdf)
